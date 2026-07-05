@@ -1,0 +1,9 @@
+[project]
+name = "inimerge-cli"
+version = "0.3.0"
+description = "Merge layered INI files with later layers overriding earlier keys."
+requires-python = ">=3.10"
+authors = [{ name = "T. Schulz" }]
+
+[project.scripts]
+inimerge = "inimerge:main"
