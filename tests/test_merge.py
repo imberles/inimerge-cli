@@ -28,6 +28,13 @@ class MergeTestCase(unittest.TestCase):
         with self.assertRaises(MergeError):
             parse_document(path)
 
+    def test_duplicate_key_in_layer_wins(self):
+        path = self.layer("dup.ini", "[db]\nhost = first\nhost = second\n")
+        document = parse_document(path)
+        self.assertEqual(document.sections["db"]["host"], "second")
+        result = merge_documents([document])
+        self.assertEqual(result.overrides, [])
+
     def test_later_layer_overrides(self):
         base = parse_document(self.layer("base.ini", "[db]\nhost = localhost\nport = 5432\n"))
         local = parse_document(self.layer("local.ini", "[db]\nhost = db.internal\n"))
